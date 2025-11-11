@@ -1,0 +1,63 @@
+plugins {
+    id 'fabric-loom' version '1.6.13'
+    id 'maven-publish'
+}
+
+group = project.maven_group
+version = project.mod_version
+
+base {
+    archivesName = project.archives_base_name
+}
+
+repositories {
+    maven {
+        name = "FabricMC"
+        url = uri("https://maven.fabricmc.net/")
+    }
+    mavenCentral()
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    mappings "net.fabricmc:yarn:${project.yarn_mappings}:v2"
+    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+}
+
+loom {
+    splitEnvironmentSourceSets()
+}
+
+tasks.withType(JavaCompile).configureEach {
+    it.options.release = project.departure_java_version.toInteger()
+}
+
+tasks.withType(ProcessResources).configureEach {
+    Map<String, Object> properties = new HashMap<>()
+    properties.put("version", project.version)
+    properties.put("loader_version", project.loader_version)
+    properties.put("minecraft_version", project.minecraft_version)
+
+    inputs.properties(properties)
+
+    filesMatching("fabric.mod.json") {
+        expand properties
+    }
+}
+
+java {
+    withSourcesJar()
+}
+
+publishing {
+    publications {
+        create("mavenJava", MavenPublication) {
+            artifactId = project.archives_base_name
+            from components.java
+        }
+    }
+    repositories {
+        mavenLocal()
+    }
+}
