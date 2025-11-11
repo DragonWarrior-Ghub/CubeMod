@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "cubemod",
+  "version": "${version}",
+  "name": "Cube Boiling Cauldron",
+  "description": "Добавляет рецепты варки в котлах над горячими блоками.",
+  "authors": ["Cube"],
+  "contact": {},
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["xyz.cube.cubemod.CubeMod"]
+  },
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "minecraft": "${minecraft_version}",
+    "fabric-api": "*"
+  }
+}
